@@ -1,0 +1,19 @@
+#主配置文件
+#将配置与代码分离，便于在不同环境（开发、测试、生产）之间切换
+
+# 项目配置文件
+base_url: "http://localhost:5000/api"  # Mock服务器地址
+
+# 日志配置
+log:
+  level: "DEBUG"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/test.log"
+
+# 邮件配置（用于测试结果通知）
+email:
+  smtp_server: "smtp.qq.com"
+  smtp_port: 465
+  sender: "your_email@qq.com"
+  password: "your_email_password"  # 授权码，不是邮箱密码
+  receiver: "receiver@example.com"

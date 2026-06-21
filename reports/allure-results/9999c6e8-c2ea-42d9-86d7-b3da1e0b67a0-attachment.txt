@@ -1,0 +1,50 @@
+2026-06-14 15:05:36,238 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:05:36,238 - APITest - INFO - 测试用例开始
+2026-06-14 15:05:36,239 - APITest - INFO - 开始执行测试用例: 支付失败-余额不足
+2026-06-14 15:05:36,240 - APITest - INFO - 请求数据: {'order_id': 'ORD003', 'payment_method': 'balance', 'amount': 99999.99}
+2026-06-14 15:05:36,240 - APITest - INFO - 请求：POSThttp://localhost:5000/api/payment
+2026-06-14 15:05:36,240 - APITest - DEBUG - 请求参数：{'json': {'order_id': 'ORD003', 'payment_method': 'balance', 'amount': 99999.99}}
+2026-06-14 15:05:38,297 - APITest - INFO - 响应状态码：400
+2026-06-14 15:05:38,297 - APITest - INFO - 响应内容：{
+  "code": 400,
+  "data": null,
+  "message": "\u652f\u4ed8\u91d1\u989d\u4e0d\u6b63\u786e"
+}
+
+2026-06-14 15:05:38,298 - APITest - INFO - 状态码验证通过: 400
+2026-06-14 15:05:38,349 - APITest - ERROR - 测试失败：test_payment[case2]
+2026-06-14 15:05:38,349 - APITest - ERROR - 失败原因：self = <testcases.test_payment.TestPayment object at 0x000001FDC8794D60>
+case = {'description': '账户余额不足以支付订单', 'expected': {'code': 400, 'message': '余额不足'}, 'name': '支付失败-余额不足', 'request': {'amount': 99999.99, 'order_id': 'ORD003', 'payment_method': 'balance'}, ...}
+
+    @pytest.mark.parametrize("case",data_loader.load_test_cases('payment_data.yaml'))
+    def test_payment(self,case):
+        # Allure报告设置
+        allure.dynamic.title(case['name'])
+        allure.dynamic.description(case['description'])
+    
+        logger.info(f"开始执行测试用例: {case['name']}")
+    
+        # 步骤1：发送支付请求
+        with allure.step("发送支付请求"):
+            logger.info(f"请求数据: {case['request']}")
+            response = http_client.post('/payment', json=case['request'])
+    
+        # 步骤2：验证响应状态码
+        with allure.step("验证响应状态码"):
+            assert response.status_code == case['expected']['code'], \
+                f"状态码不匹配: 期望 {case['expected']['code']}, 实际 {response.status_code}"
+            logger.info(f"状态码验证通过: {response.status_code}")
+    
+        # 步骤3：验证响应消息
+        with allure.step("验证响应消息"):
+            response_data = response.json()
+>           assert response_data['message'] == case['expected']['message'], \
+                f"消息不匹配: 期望 {case['expected']['message']}, 实际 {response_data['message']}"
+E           AssertionError: 消息不匹配: 期望 余额不足, 实际 支付金额不正确
+E           assert '支付金额不正确' == '余额不足'
+E             - 余额不足
+E             + 支付金额不正确
+
+testcases\test_payment.py:33: AssertionError
+2026-06-14 15:05:38,352 - APITest - INFO - 测试用例结束
+2026-06-14 15:05:38,352 - APITest - INFO - --------------------------------------------------

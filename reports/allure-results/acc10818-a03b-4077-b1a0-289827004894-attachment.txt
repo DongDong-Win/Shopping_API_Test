@@ -1,0 +1,19 @@
+2026-06-14 15:19:59,968 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:19:59,968 - APITest - INFO - 测试用例开始
+2026-06-14 15:20:01,986 - APITest - INFO - 开始执行测试用例: 支付失败-余额不足
+2026-06-14 15:20:01,988 - APITest - INFO - 请求数据: {'order_id': 'ORD003', 'payment_method': 'balance', 'amount': 150.0}
+2026-06-14 15:20:01,989 - APITest - INFO - 请求：POSThttp://localhost:5000/api/payment
+2026-06-14 15:20:01,989 - APITest - DEBUG - 请求参数：{'json': {'order_id': 'ORD003', 'payment_method': 'balance', 'amount': 150.0}}
+2026-06-14 15:20:04,016 - APITest - INFO - 响应状态码：400
+2026-06-14 15:20:04,016 - APITest - INFO - 响应内容：{
+  "code": 400,
+  "data": null,
+  "message": "\u4f59\u989d\u4e0d\u8db3"
+}
+
+2026-06-14 15:20:04,016 - APITest - INFO - 状态码验证通过: 400
+2026-06-14 15:20:04,016 - APITest - INFO - 消息验证通过: 余额不足
+2026-06-14 15:20:04,016 - APITest - INFO - 测试用例执行完成: 支付失败-余额不足
+2026-06-14 15:20:04,018 - APITest - INFO - 测试通过：test_payment[case2]
+2026-06-14 15:20:04,021 - APITest - INFO - 测试用例结束
+2026-06-14 15:20:04,022 - APITest - INFO - --------------------------------------------------

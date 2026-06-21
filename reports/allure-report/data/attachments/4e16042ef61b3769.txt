@@ -1,0 +1,25 @@
+2026-06-14 15:22:17,566 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:22:17,567 - APITest - INFO - 测试用例开始
+2026-06-14 15:22:19,591 - APITest - INFO - 开始执行测试用例: 支付成功-微信支付
+2026-06-14 15:22:19,591 - APITest - INFO - 请求数据: {'order_id': 'ORD001', 'payment_method': 'wechat', 'amount': 199.99}
+2026-06-14 15:22:19,593 - APITest - INFO - 请求：POSThttp://localhost:5000/api/payment
+2026-06-14 15:22:19,593 - APITest - DEBUG - 请求参数：{'json': {'order_id': 'ORD001', 'payment_method': 'wechat', 'amount': 199.99}}
+2026-06-14 15:22:21,625 - APITest - INFO - 响应状态码：200
+2026-06-14 15:22:21,625 - APITest - INFO - 响应内容：{
+  "code": 200,
+  "data": {
+    "payment_id": "PAY200679",
+    "status": "success",
+    "transaction_id": "TXN742013"
+  },
+  "message": "\u652f\u4ed8\u6210\u529f"
+}
+
+2026-06-14 15:22:21,625 - APITest - INFO - 状态码验证通过: 200
+2026-06-14 15:22:21,625 - APITest - INFO - 消息验证通过: 支付成功
+2026-06-14 15:22:21,630 - APITest - INFO - Schema校验通过
+2026-06-14 15:22:21,631 - APITest - INFO - Schema校验通过
+2026-06-14 15:22:21,631 - APITest - INFO - 测试用例执行完成: 支付成功-微信支付
+2026-06-14 15:22:21,632 - APITest - INFO - 测试通过：test_payment[case0]
+2026-06-14 15:22:21,634 - APITest - INFO - 测试用例结束
+2026-06-14 15:22:21,634 - APITest - INFO - --------------------------------------------------

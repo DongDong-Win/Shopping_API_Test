@@ -1,0 +1,41 @@
+2026-06-14 15:13:49,036 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:13:49,037 - APITest - INFO - 测试用例开始
+2026-06-14 15:13:49,038 - APITest - INFO - 开始执行测试用例: 支付成功-微信支付
+2026-06-14 15:13:49,038 - APITest - INFO - 请求数据: {'order_id': 'ORD001', 'payment_method': 'wechat', 'amount': 199.99}
+2026-06-14 15:13:49,038 - APITest - INFO - 请求：POSThttp://localhost:5000/api/payment
+2026-06-14 15:13:49,038 - APITest - DEBUG - 请求参数：{'json': {'order_id': 'ORD001', 'payment_method': 'wechat', 'amount': 199.99}}
+2026-06-14 15:13:51,090 - APITest - INFO - 响应状态码：400
+2026-06-14 15:13:51,091 - APITest - INFO - 响应内容：{
+  "code": 400,
+  "data": null,
+  "message": "\u8ba2\u5355\u5df2\u652f\u4ed8"
+}
+
+2026-06-14 15:13:51,144 - APITest - ERROR - 测试失败：test_payment[case0]
+2026-06-14 15:13:51,144 - APITest - ERROR - 失败原因：self = <testcases.test_payment.TestPayment object at 0x00000264588E0BE0>
+case = {'description': '使用微信支付完成订单', 'expected': {'code': 200, 'message': '支付成功'}, 'name': '支付成功-微信支付', 'request': {'amount': 199.99, 'order_id': 'ORD001', 'payment_method': 'wechat'}, ...}
+
+    @pytest.mark.parametrize("case",data_loader.load_test_cases('payment_data.yaml'))
+    def test_payment(self,case):
+        # Allure报告设置
+        allure.dynamic.title(case['name'])
+        allure.dynamic.description(case['description'])
+    
+        logger.info(f"开始执行测试用例: {case['name']}")
+    
+        # 步骤1：发送支付请求
+        with allure.step("发送支付请求"):
+            logger.info(f"请求数据: {case['request']}")
+            response = http_client.post('/payment', json=case['request'])
+    
+        # 步骤2：验证响应状态码
+        with allure.step("验证响应状态码"):
+>           assert response.status_code == case['expected']['code'], \
+                f"状态码不匹配: 期望 {case['expected']['code']}, 实际 {response.status_code}"
+E           AssertionError: 状态码不匹配: 期望 200, 实际 400
+E           assert 400 == 200
+E            +  where 400 = <Response [400]>.status_code
+
+testcases\test_payment.py:26: AssertionError
+2026-06-14 15:13:51,146 - APITest - INFO - 测试用例结束
+2026-06-14 15:13:51,148 - APITest - INFO - --------------------------------------------------

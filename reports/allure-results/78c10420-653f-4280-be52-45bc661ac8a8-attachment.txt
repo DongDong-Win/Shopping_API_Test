@@ -1,0 +1,25 @@
+self = <testcases.test_payment.TestPayment object at 0x000001EBD54C4A30>
+case = {'description': '支付金额与订单金额不符', 'expected': {'code': 400, 'message': '支付金额不正确'}, 'name': '支付失败-金额不匹配', 'request': {'amount': 1.0, 'order_id': 'ORD001', 'payment_method': 'wechat'}, ...}
+
+    @pytest.mark.parametrize("case",data_loader.load_test_cases('payment_data.yaml'))
+    def test_payment(self,case):
+        # Allure报告设置
+        allure.dynamic.title(case['name'])
+        allure.dynamic.description(case['description'])
+    
+        logger.info(f"开始执行测试用例: {case['name']}")
+    
+        # 步骤1：发送支付请求
+        with allure.step("发送支付请求"):
+            logger.info(f"请求数据: {case['request']}")
+            response = http_client.post('/payment', json=case['request'])
+    
+        # 步骤2：验证响应状态码
+        with allure.step("验证响应状态码"):
+>           assert response.status_code == case['expected']['code'], \
+                f"状态码不匹配: 期望 {case['expected']['code']}, 实际 {response.status_code}"
+E           AssertionError: 状态码不匹配: 期望 400, 实际 404
+E           assert 404 == 400
+E            +  where 404 = <Response [404]>.status_code
+
+testcases\test_payment.py:26: AssertionError

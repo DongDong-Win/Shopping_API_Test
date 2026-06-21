@@ -1,0 +1,21 @@
+[32mINFO    [0m APITest:logger.py:53 --------------------------------------------------
+[32mINFO    [0m APITest:logger.py:53 测试用例开始
+[32mINFO    [0m APITest:logger.py:53 开始执行测试用例: 支付失败-金额不匹配
+[32mINFO    [0m APITest:logger.py:53 请求数据: {'order_id': 'ORD002', 'payment_method': 'wechat', 'amount': 1.0}
+[32mINFO    [0m APITest:logger.py:53 请求：POSThttp://localhost:5000/api/payment
+[35mDEBUG   [0m APITest:logger.py:50 请求参数：{'json': {'order_id': 'ORD002', 'payment_method': 'wechat', 'amount': 1.0}}
+[32mINFO    [0m APITest:logger.py:53 响应状态码：400
+[32mINFO    [0m APITest:logger.py:53 响应内容：{
+  "code": 400,
+  "data": null,
+  "message": "\u652f\u4ed8\u91d1\u989d\u4e0d\u6b63\u786e"
+}
+
+[32mINFO    [0m APITest:logger.py:53 状态码验证通过: 400
+[32mINFO    [0m APITest:logger.py:53 消息验证通过: 支付金额不正确
+[32mINFO    [0m APITest:logger.py:53 测试用例执行完成: 支付失败-金额不匹配
+[32mINFO    [0m APITest:logger.py:53 测试用例结束
+[32mINFO    [0m APITest:logger.py:53 --------------------------------------------------
+[32mINFO    [0m APITest:logger.py:53 ==================================================
+[32mINFO    [0m APITest:logger.py:53 测试会话结束
+[32mINFO    [0m APITest:logger.py:53 ==================================================

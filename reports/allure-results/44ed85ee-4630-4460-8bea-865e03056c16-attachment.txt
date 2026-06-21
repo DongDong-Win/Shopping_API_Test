@@ -1,0 +1,28 @@
+[32mINFO    [0m APITest:logger.py:53 ==================================================
+[32mINFO    [0m APITest:logger.py:53 测试会话开始
+[32mINFO    [0m APITest:logger.py:53 ==================================================
+[32mINFO    [0m APITest:logger.py:53 --------------------------------------------------
+[32mINFO    [0m APITest:logger.py:53 测试用例开始
+[32mINFO    [0m APITest:logger.py:53 开始执行测试用例：登录成功-正常用户
+[32mINFO    [0m APITest:logger.py:53 请求数据：{'username': 'admin', 'password': '123456'}
+[32mINFO    [0m APITest:logger.py:53 请求：POSThttp://localhost:5000/api/login
+[35mDEBUG   [0m APITest:logger.py:50 请求参数：{'json': {'username': 'admin', 'password': '123456'}}
+[32mINFO    [0m APITest:logger.py:53 响应状态码：200
+[32mINFO    [0m APITest:logger.py:53 响应内容：{
+  "code": 200,
+  "data": {
+    "token": "TK246736",
+    "user_id": 1001
+  },
+  "message": "\u767b\u5f55\u6210\u529f"
+}
+
+[32mINFO    [0m APITest:logger.py:53 状态码验证通过：200
+[32mINFO    [0m APITest:logger.py:53 消息验证通过：登录成功
+[32mINFO    [0m APITest:logger.py:53 Schema校验通过
+[32mINFO    [0m APITest:logger.py:53 Schema校验通过
+[32mINFO    [0m APITest:logger.py:53 已设置认证Token
+[32mINFO    [0m APITest:logger.py:53 Token已保存：TK246736...
+[32mINFO    [0m APITest:logger.py:53 测试用例执行完成：登录成功-正常用户
+[32mINFO    [0m APITest:logger.py:53 测试用例结束
+[32mINFO    [0m APITest:logger.py:53 --------------------------------------------------

@@ -1,0 +1,18 @@
+[32mINFO    [0m APITest:logger.py:53 --------------------------------------------------
+[32mINFO    [0m APITest:logger.py:53 测试用例开始
+[32mINFO    [0m APITest:logger.py:53 开始执行测试用例：登录失败-用户不存在
+[32mINFO    [0m APITest:logger.py:53 请求数据：{'username': 'nonexistent_user', 'password': '123456'}
+[32mINFO    [0m APITest:logger.py:53 请求：POSThttp://localhost:5000/api/login
+[35mDEBUG   [0m APITest:logger.py:50 请求参数：{'json': {'username': 'nonexistent_user', 'password': '123456'}}
+[32mINFO    [0m APITest:logger.py:53 响应状态码：404
+[32mINFO    [0m APITest:logger.py:53 响应内容：{
+  "code": 404,
+  "data": null,
+  "message": "\u7528\u6237\u4e0d\u5b58\u5728"
+}
+
+[32mINFO    [0m APITest:logger.py:53 状态码验证通过：404
+[32mINFO    [0m APITest:logger.py:53 消息验证通过：用户不存在
+[32mINFO    [0m APITest:logger.py:53 测试用例执行完成：登录失败-用户不存在
+[32mINFO    [0m APITest:logger.py:53 测试用例结束
+[32mINFO    [0m APITest:logger.py:53 --------------------------------------------------

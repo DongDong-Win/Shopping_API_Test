@@ -1,0 +1,19 @@
+2026-06-20 14:07:13,812 - APITest - INFO - --------------------------------------------------
+2026-06-20 14:07:13,813 - APITest - INFO - 测试用例开始
+2026-06-20 14:07:15,867 - APITest - INFO - 开始执行测试用例：登录失败-密码错误
+2026-06-20 14:07:15,869 - APITest - INFO - 请求数据：{'username': 'admin', 'password': 'wrong_password'}
+2026-06-20 14:07:15,869 - APITest - INFO - 请求：POSThttp://localhost:5000/api/login
+2026-06-20 14:07:15,869 - APITest - DEBUG - 请求参数：{'json': {'username': 'admin', 'password': 'wrong_password'}}
+2026-06-20 14:07:17,927 - APITest - INFO - 响应状态码：401
+2026-06-20 14:07:17,927 - APITest - INFO - 响应内容：{
+  "code": 401,
+  "data": null,
+  "message": "\u5bc6\u7801\u9519\u8bef"
+}
+
+2026-06-20 14:07:17,928 - APITest - INFO - 状态码验证通过：401
+2026-06-20 14:07:17,928 - APITest - INFO - 消息验证通过：密码错误
+2026-06-20 14:07:17,928 - APITest - INFO - 测试用例执行完成：登录失败-密码错误
+2026-06-20 14:07:17,930 - APITest - INFO - 测试通过：test_login[case1]
+2026-06-20 14:07:17,930 - APITest - INFO - 测试用例结束
+2026-06-20 14:07:17,931 - APITest - INFO - --------------------------------------------------

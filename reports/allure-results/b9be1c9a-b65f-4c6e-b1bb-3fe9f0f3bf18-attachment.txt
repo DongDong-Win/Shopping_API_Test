@@ -1,0 +1,18 @@
+INFO     APITest:logger.py:53 --------------------------------------------------
+INFO     APITest:logger.py:53 测试用例开始
+INFO     APITest:logger.py:53 开始执行测试用例: 支付失败-余额不足
+INFO     APITest:logger.py:53 请求数据: {'order_id': 'ORD003', 'payment_method': 'balance', 'amount': 99999.99}
+INFO     APITest:logger.py:53 请求：POSThttp://localhost:5000/api/payment
+DEBUG    APITest:logger.py:50 请求参数：{'json': {'order_id': 'ORD003', 'payment_method': 'balance', 'amount': 99999.99}}
+INFO     APITest:logger.py:53 响应状态码：400
+INFO     APITest:logger.py:53 响应内容：{
+  "code": 400,
+  "data": null,
+  "message": "\u4f59\u989d\u4e0d\u8db3"
+}
+
+INFO     APITest:logger.py:53 状态码验证通过: 400
+INFO     APITest:logger.py:53 消息验证通过: 余额不足
+INFO     APITest:logger.py:53 测试用例执行完成: 支付失败-余额不足
+INFO     APITest:logger.py:53 测试用例结束
+INFO     APITest:logger.py:53 --------------------------------------------------

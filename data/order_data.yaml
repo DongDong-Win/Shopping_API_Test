@@ -1,0 +1,64 @@
+
+
+
+#订单测试数据
+test_cases:
+  # 正常用例：创建订单成功
+  - name: "创建订单成功-正常商品"
+    description: "购买正常商品，创建订单成功"
+    request:
+      product_id: "P001"
+      quantity: 2
+      user_id: 1001
+    expected:
+      code: 200
+      message: "订单创建成功"
+    validate_schema: true
+
+  # 正常用例：批量购买
+  - name: "创建订单成功-批量购买"
+    description: "批量购买商品"
+    request:
+      product_id: "P002"
+      quantity: 10
+      user_id: 1001
+    expected:
+      code: 200
+      message: "订单创建成功"
+    validate_schema: true
+
+  # 异常用例：数量为0
+  - name: "创建订单失败-数量为0"
+    description: "购买数量为0"
+    request:
+      product_id: "P001"
+      quantity: 0
+      user_id: 1001
+    expected:
+      code: 400
+      message: "数量必须大于0"
+    validate_schema: false
+
+  # 异常用例：商品不存在
+  - name: "创建订单失败-商品不存在"
+    description: "购买不存在的商品"
+    request:
+      product_id: "P999"
+      quantity: 1
+      user_id: 1001
+    expected:
+      code: 404
+      message: "商品不存在"
+    validate_schema: false
+
+  # 异常用例：库存不足
+  - name: "创建订单失败-库存不足"
+    description: "购买数量超过库存"
+    request:
+      product_id: "P003"
+      quantity: 1000
+      user_id: 1001
+    expected:
+      code: 400
+      message: "库存不足"
+    validate_schema: false

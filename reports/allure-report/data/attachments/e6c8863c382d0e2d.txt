@@ -1,0 +1,45 @@
+2026-06-14 15:20:04,028 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:20:04,029 - APITest - INFO - 测试用例开始
+2026-06-14 15:20:06,069 - APITest - INFO - 开始执行测试用例: 支付失败-订单已支付
+2026-06-14 15:20:06,070 - APITest - INFO - 请求数据: {'order_id': 'ORD002', 'payment_method': 'wechat', 'amount': 299.99}
+2026-06-14 15:20:06,070 - APITest - INFO - 请求：POSThttp://localhost:5000/api/payment
+2026-06-14 15:20:06,070 - APITest - DEBUG - 请求参数：{'json': {'order_id': 'ORD002', 'payment_method': 'wechat', 'amount': 299.99}}
+2026-06-14 15:20:08,116 - APITest - INFO - 响应状态码：200
+2026-06-14 15:20:08,116 - APITest - INFO - 响应内容：{
+  "code": 200,
+  "data": {
+    "payment_id": "PAY573661",
+    "status": "success",
+    "transaction_id": "TXN790884"
+  },
+  "message": "\u652f\u4ed8\u6210\u529f"
+}
+
+2026-06-14 15:20:08,560 - APITest - ERROR - 测试失败：test_payment[case3]
+2026-06-14 15:20:08,561 - APITest - ERROR - 失败原因：self = <testcases.test_payment.TestPayment object at 0x0000022163D44BB0>
+case = {'description': '重复支付已完成的订单', 'expected': {'code': 400, 'message': '订单已支付'}, 'name': '支付失败-订单已支付', 'request': {'amount': 299.99, 'order_id': 'ORD002', 'payment_method': 'wechat'}, ...}
+
+    @pytest.mark.parametrize("case",data_loader.load_test_cases('payment_data.yaml'))
+    def test_payment(self,case):
+        # Allure报告设置
+        allure.dynamic.title(case['name'])
+        allure.dynamic.description(case['description'])
+    
+        logger.info(f"开始执行测试用例: {case['name']}")
+    
+        # 步骤1：发送支付请求
+        with allure.step("发送支付请求"):
+            logger.info(f"请求数据: {case['request']}")
+            response = http_client.post('/payment', json=case['request'])
+    
+        # 步骤2：验证响应状态码
+        with allure.step("验证响应状态码"):
+>           assert response.status_code == case['expected']['code'], \
+                f"状态码不匹配: 期望 {case['expected']['code']}, 实际 {response.status_code}"
+E           AssertionError: 状态码不匹配: 期望 400, 实际 200
+E           assert 200 == 400
+E            +  where 200 = <Response [200]>.status_code
+
+testcases\test_payment.py:26: AssertionError
+2026-06-14 15:20:08,563 - APITest - INFO - 测试用例结束
+2026-06-14 15:20:08,563 - APITest - INFO - --------------------------------------------------

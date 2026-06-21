@@ -1,0 +1,1 @@
+{"uuid": "3d9ce516-c317-4954-afa2-4f0704974636", "children": ["842eb1da-f71e-45ad-8955-cc192544284c"], "befores": [{"name": "setup_function", "status": "passed", "start": 1781421612660, "stop": 1781421614701}], "afters": [{"name": "setup_function::0", "status": "passed", "start": 1781421616744, "stop": 1781421616745}], "start": 1781421612660, "stop": 1781421616745}

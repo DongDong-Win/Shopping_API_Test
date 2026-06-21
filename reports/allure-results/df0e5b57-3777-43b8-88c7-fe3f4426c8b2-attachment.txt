@@ -1,0 +1,25 @@
+2026-06-14 15:19:31,463 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:19:31,464 - APITest - INFO - 测试用例开始
+2026-06-14 15:19:33,490 - APITest - INFO - 开始执行测试用例: 创建订单成功-正常商品
+2026-06-14 15:19:33,491 - APITest - INFO - 请求数据: {'product_id': 'P001', 'quantity': 2, 'user_id': 1001}
+2026-06-14 15:19:33,491 - APITest - INFO - 请求：POSThttp://localhost:5000/api/order
+2026-06-14 15:19:33,492 - APITest - DEBUG - 请求参数：{'json': {'product_id': 'P001', 'quantity': 2, 'user_id': 1001}}
+2026-06-14 15:19:35,525 - APITest - INFO - 响应状态码：200
+2026-06-14 15:19:35,525 - APITest - INFO - 响应内容：{
+  "code": 200,
+  "data": {
+    "amount": 199.98,
+    "order_id": "ORD465078",
+    "status": "pending"
+  },
+  "message": "\u8ba2\u5355\u521b\u5efa\u6210\u529f"
+}
+
+2026-06-14 15:19:35,526 - APITest - INFO - 状态码验证通过: 200
+2026-06-14 15:19:35,526 - APITest - INFO - 消息验证通过: 订单创建成功
+2026-06-14 15:19:35,531 - APITest - INFO - Schema校验通过
+2026-06-14 15:19:35,531 - APITest - INFO - Schema校验通过
+2026-06-14 15:19:35,531 - APITest - INFO - 测试用例执行完成: 创建订单成功-正常商品
+2026-06-14 15:19:35,533 - APITest - INFO - 测试通过：test_create_order[case0]
+2026-06-14 15:19:35,535 - APITest - INFO - 测试用例结束
+2026-06-14 15:19:35,535 - APITest - INFO - --------------------------------------------------

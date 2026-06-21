@@ -1,0 +1,73 @@
+#支付测试数据
+test_cases:
+  # 正常用例：支付成功
+  - name: "支付成功-微信支付"
+    description: "使用微信支付完成订单"
+    request:
+      order_id: "ORD001"
+      payment_method: "wechat"
+      amount: 199.99
+    expected:
+      code: 200
+      message: "支付成功"
+    validate_schema: true
+
+  # 正常用例：支付宝支付
+  - name: "支付成功-支付宝支付"
+    description: "使用支付宝完成订单"
+    request:
+      order_id: "ORD002"
+      payment_method: "alipay"
+      amount: 299.99
+    expected:
+      code: 200
+      message: "支付成功"
+    validate_schema: true
+
+  # 异常用例：余额不足
+  - name: "支付失败-余额不足"
+    description: "账户余额不足以支付订单"
+    request:
+      order_id: "ORD003"
+      payment_method: "balance"
+      amount: 150.00
+    expected:
+      code: 400
+      message: "余额不足"
+    validate_schema: false
+
+  # 异常用例：订单已支付
+  - name: "支付失败-订单已支付"
+    description: "重复支付已完成的订单"
+    request:
+      order_id: "ORD003"
+      payment_method: "wechat"
+      amount: 149.95
+    expected:
+      code: 400
+      message: "订单已支付"
+    validate_schema: false
+
+  # 异常用例：订单不存在
+  - name: "支付失败-订单不存在"
+    description: "支付不存在的订单"
+    request:
+      order_id: "ORD999"
+      payment_method: "wechat"
+      amount: 100.00
+    expected:
+      code: 404
+      message: "订单不存在"
+    validate_schema: false
+
+  # 异常用例：金额不匹配
+  - name: "支付失败-金额不匹配"
+    description: "支付金额与订单金额不符"
+    request:
+      order_id: "ORD004"
+      payment_method: "wechat"
+      amount: 1.00
+    expected:
+      code: 400
+      message: "支付金额不正确"
+    validate_schema: false

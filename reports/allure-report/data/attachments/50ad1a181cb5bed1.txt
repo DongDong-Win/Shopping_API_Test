@@ -1,0 +1,25 @@
+2026-06-14 15:15:53,412 - APITest - INFO - --------------------------------------------------
+2026-06-14 15:15:53,412 - APITest - INFO - 测试用例开始
+2026-06-14 15:15:55,464 - APITest - INFO - 开始执行测试用例: 支付成功-支付宝支付
+2026-06-14 15:15:55,465 - APITest - INFO - 请求数据: {'order_id': 'ORD002', 'payment_method': 'alipay', 'amount': 299.99}
+2026-06-14 15:15:55,465 - APITest - INFO - 请求：POSThttp://localhost:5000/api/payment
+2026-06-14 15:15:55,465 - APITest - DEBUG - 请求参数：{'json': {'order_id': 'ORD002', 'payment_method': 'alipay', 'amount': 299.99}}
+2026-06-14 15:15:57,489 - APITest - INFO - 响应状态码：200
+2026-06-14 15:15:57,489 - APITest - INFO - 响应内容：{
+  "code": 200,
+  "data": {
+    "payment_id": "PAY937574",
+    "status": "success",
+    "transaction_id": "TXN049439"
+  },
+  "message": "\u652f\u4ed8\u6210\u529f"
+}
+
+2026-06-14 15:15:57,489 - APITest - INFO - 状态码验证通过: 200
+2026-06-14 15:15:57,489 - APITest - INFO - 消息验证通过: 支付成功
+2026-06-14 15:15:57,495 - APITest - INFO - Schema校验通过
+2026-06-14 15:15:57,495 - APITest - INFO - Schema校验通过
+2026-06-14 15:15:57,497 - APITest - INFO - 测试用例执行完成: 支付成功-支付宝支付
+2026-06-14 15:15:57,497 - APITest - INFO - 测试通过：test_payment[case1]
+2026-06-14 15:15:57,499 - APITest - INFO - 测试用例结束
+2026-06-14 15:15:57,499 - APITest - INFO - --------------------------------------------------
